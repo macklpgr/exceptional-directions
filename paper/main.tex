@@ -43,7 +43,7 @@
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{23}{27}\selectfont\bfseries Planar projections at half dimension\par}
 \vspace{9pt}
-{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+{\color{slate}Mack Grenfell\hfill v1.0.1 \enspace 1 January 2027\par}
 \vspace{12pt}
 \small\textbf{Abstract.}
 Let $K$ be an analytic planar set of Hausdorff dimension $0<t<2$.
@@ -123,8 +123,8 @@ every $s>t/2$. The Hausdorff bound alone gives no packing bound.
 Bushling \cite[Theorem~1.5]{bu} bounds the packing dimension of
 exceptional directions under almost dimension conservation and equality
 of Hausdorff and upper box dimensions, testing Hausdorff dimension on
-the images. For measures of upper uniform entropy dimension $h$, Wu
-\cite[Theorem~1.6 and (2.2)]{wu} obtains $d_\mu(\theta)=\min(1,h)$
+the images. For probability measures of upper uniform entropy dimension $h$, Wu
+\cite[Theorem~1.13 and (2.2)]{wu} gives $d_\mu(\theta)\ge\min(1,h)$
 outside a countable set. Here $d_\mu$ equals the lower packing dimension
 of the projected measure. Pull back positive Borel sets for one inequality.
 For the other, project a compact subset of positive mass inside each
@@ -227,7 +227,8 @@ Fix $t,\alpha$ as in Theorem~\ref{sets}. Choose
  0<\eta<t/10,\qquad
  \frac{40\eta}{\alpha}<\min\{\rho,\kappa/8\},\qquad b=\eta/2,
 \end{equation}
-where $\rho$ is from Lemma~\ref{inc}. Write $v=t/2+\eta$.
+where $\rho$ is from Lemma~\ref{inc}. For instance, one can take
+$\eta=\min\{t/20,\alpha\rho/80,\alpha\kappa/640\}$. Write $v=t/2+\eta$.
 
 We use the countable-cover definition of packing dimension
 \cite[Definition~2.2]{o},
@@ -257,7 +258,7 @@ Here the $A_a$ are Borel subsets of the square.
 
 \begin{proof}
 In the set case, take a compact subset of $K$ of dimension greater
-than $t-\eta$ by Davies \cite[Corollary~2]{d}, then a probability satisfying \eqref{frost} on it by Frostman's lemma
+than $t-\eta/2$ by Davies \cite[Corollary~2]{d}, then a probability satisfying \eqref{frost} on it by Frostman's lemma
 \cite[Theorem~8.8]{m}. In each exceptional direction the whole
 compact set projects to packing dimension at most $t/2+b<v$.
 
@@ -508,8 +509,8 @@ Numbering follows \href{https://arxiv.org/pdf/1204.2121v3\#page=41}{arXiv:1204.2
 \href{https://arxiv.org/pdf/2308.08819v3\#page=9}{Furstenberg sets estimate in the plane}.
 arXiv:2308.08819v3 (2025).
 \bibitem{wu} M. Wu.
-\href{https://arxiv.org/pdf/2503.21923v2\#page=4}{Projection theorems with countably many exceptions and applications to the exact overlaps conjecture}.
-arXiv:2503.21923v2 (2025), Theorem~1.6 and (2.2).
+\href{https://arxiv.org/pdf/2503.21923v2\#page=6}{Projection theorems with countably many exceptions and applications to the exact overlaps conjecture}.
+arXiv:2503.21923v2 (2025), Theorem~1.13 and (2.2).
 \end{thebibliography}
 
 \noindent{\footnotesize\textbf{Provenance.}

@@ -1,10 +1,14 @@
 # Planar projections at half dimension
 
-Mack Grenfell · 31 December 2026 · Preprint
+Mack Grenfell · 1 January 2027 · Preprint
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Version 1.0.0](https://github.com/macklpgr/exceptional-directions/releases/tag/v1.0.0)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [v1.0.1](https://github.com/macklpgr/exceptional-directions/releases/tag/v1.0.1)
 
 Let K be an analytic planar set of Hausdorff dimension t strictly between zero and two. The directions in which its orthogonal projection has packing dimension at most t/2 form a set of packing dimension zero. For fixed t, the bound tends to zero uniformly in K as the threshold decreases to t/2 from above. This answers the limiting part of a question of Orponen. The same estimate holds for measures of lower Hausdorff dimension at least t, even when each direction is tested on a different set of positive measure.
+
+## Changes since [v1.0.0](https://github.com/macklpgr/exceptional-directions/releases/tag/v1.0.0)
+
+Corrects the comparison with Wu to a lower bound, citing Theorem 1.13. Adds an explicit admissible choice of parameters and clarifies the Frostman exponent. The principal results are unchanged.
 
 ## Scope and verification
 
