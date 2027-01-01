@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Planar projections at half dimension},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Developed and written with OpenAI Codex under Mack Grenfell's direction. No human mathematical review or peer review.},
+ pdfkeywords={28A78, orthogonal projections, packing dimension, exceptional directions},
+ linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Planar projections at half dimension}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.4ex plus -.5ex minus -.2ex}
+ {1.1ex plus .2ex}{\large\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\topic}[1]{\par\medskip\noindent{\color{coal}\bfseries #1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hdim}{\dim_{\mathrm H}}
+\newcommand{\Pdim}{\dim_{\mathrm P}}
+\newcommand{\Bdim}{\mathop{\overline{\dim}}\nolimits_{\mathrm B}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\linespread{1.00}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Planar projections at half dimension\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{12pt}
+\small\textbf{Abstract.}
+Let $K$ be an analytic planar set of Hausdorff dimension $0<t<2$.
+The directions in which the orthogonal projection of $K$ has packing
+dimension at most $t/2$ form a set of packing dimension zero.
+For fixed $t$, the bound tends to zero uniformly in $K$ as the threshold decreases
+to $t/2$ from above. This answers the limiting part of a question of
+Orponen. The same estimate holds for a measure of lower Hausdorff
+dimension at least $t$, even when each direction is tested on a different
+set of positive measure. We rescale a narrow strip and use a transverse
+projection to control the mass of balls after rescaling.\par
+\endgroup
+
+\section{How many projections can halve dimension?}
+Write $\pi_\theta$ for orthogonal projection onto the line with direction
+$\theta\in\R/\pi\mathbb Z$. For $K\subset\R^2$ put
+\[
+ E_K(s)=\{\theta:\Pdim\pi_\theta K\le s\}.
+\]
+For $\theta\ne\phi$ the pair $(\pi_\theta,\pi_\phi)$ gives invertible
+coordinates, so $\Hdim K\le\Pdim\pi_\theta K+\Pdim\pi_\phi K$.
+Indeed, by the cover formula in Section~\ref{reduce}, cover each image
+by countably many pieces of upper box dimension at most its packing
+dimension plus $\eps$. Products of pieces cover the coordinate image
+of $K$. Multiplying interval covers bounds each product's upper box
+dimension by the sum of the two bounds. Use countable stability of
+Hausdorff dimension and let $\eps\downarrow0$. Thus below half the
+Hausdorff dimension there is at most one exception. What happens at equality?
+
+\begin{theorem}\label{sets}
+Let $0<t<2$ and $0<\alpha<1$. There exists $b=b(t,\alpha)>0$ such
+that every analytic $K\subset\R^2$ with $\Hdim K\ge t$ satisfies
+\[
+ \Pdim E_K(t/2+b)\le\alpha.
+ \qquad\text{In particular,}\qquad
+ \Pdim E_K(t/2)=0.
+\]
+\end{theorem}
+
+For a Borel probability $\mu$ on $\R^2$ write
+\[
+ d_*(\mu)=\inf_{\mu(A)>0}\Hdim A,\qquad
+ d_\mu(\theta)=\inf_{\mu(A)>0}\Pdim\pi_\theta A,
+\]
+where $A$ ranges over Borel sets. Thus $d_*(\mu)$ is the lower Hausdorff
+dimension of $\mu$. The test set for $d_\mu$ can vary with $\theta$. Put $E_\mu(s)=\{\theta:d_\mu(\theta)\le s\}$.
+
+\begin{theorem}\label{measures}
+With the same parameters and the same $b$, every $\mu$ with
+$d_*(\mu)\ge t$ satisfies
+\[
+ \Pdim E_\mu(t/2+b)\le\alpha,\qquad \Pdim E_\mu(t/2)=0.
+\]
+\end{theorem}
+
+\topic{Earlier bounds}
+For analytic $K$ with $\Hdim K=t\in(0,1]$, Orponen's second estimate in
+\cite[Theorem~1.12]{o} gives $\Pdim E_K(t/2)\le t/2$.
+See also Falconer \cite[\S3.2]{f}. Theorem~\ref{sets} answers the
+last question in \cite[Question~7.1]{o} affirmatively. It does not give
+a sharp rate or treat the union of all strict drops below $t$.
+The source dimension matters. For every
+$0<t<2$, Orponen \cite[Theorem~1.7]{o} constructed a compact set of
+\emph{packing} dimension $t$ for which the directions giving packing
+dimension exactly $t/2$ have packing dimension one.
+
+Ren and Wang \cite[Theorem~1.2]{rw} bound the Hausdorff dimension
+of the directions where the projected Hausdorff dimension is strictly
+below $s$ by $\max(2s-\Hdim K,0)$ for Borel $K$ and
+$0\le s\le\min(1,\Hdim K)$. Taking $s\downarrow t/2$ gives Hausdorff
+dimension zero for $E_K(t/2)$ when $\Hdim K=t$ and $K$ is Borel.
+Indeed $\Pdim\pi_\theta K\le t/2$ implies $\Hdim\pi_\theta K<s$ for
+every $s>t/2$. The Hausdorff bound alone gives no packing bound.
+
+\newpage
+\topic{Regular sources}
+Bushling \cite[Theorem~1.5]{bu} bounds the packing dimension of
+exceptional directions under almost dimension conservation and equality
+of Hausdorff and upper box dimensions, testing Hausdorff dimension on
+the images. For measures of upper uniform entropy dimension $h$, Wu
+\cite[Theorem~1.6 and (2.2)]{wu} obtains $d_\mu(\theta)=\min(1,h)$
+outside a countable set. Here $d_\mu$ equals the lower packing dimension
+of the projected measure. Pull back positive Borel sets for one inequality.
+For the other, project a compact subset of positive mass inside each
+witness $A$. Our general estimate gives no countability conclusion.
+
+\topic{Proof strategy}
+Positive packing dimension supplies many separated directions
+at some scales, but they may cluster in a short interval. Expanding a
+suitable interval to unit size gives the distribution needed for the
+discrete theorem of Ren and Wang. The matching spatial change of coordinates
+stretches a strip to a square. To retain the exponent $t$
+in a ball estimate there, we use a transverse projection to count the fine
+intervals needed to cover the preimage of a ball.
+
+\section{A finite estimate for projections}\label{finite}
+Use half-open dyadic intervals and squares throughout. Write $\I_m(F)$
+for the intervals of length $2^{-m}$ meeting $F\subset\R$ and
+$N_m(F)=\#\I_m(F)$. We use $p_a(x,y)=y+ax$. The symbol
+$\lesssim$ allows fixed multiplicative constants independent of scale.
+
+\begin{lemma}\label{inc}
+Let $0<t<2$ and $0<\kappa<\min(1,t,2-t)$. There is a
+$\rho=\rho(t,\kappa)>0$ with the following property. Fix $L\ge1$.
+For all sufficiently small dyadic $\delta$ the following conditions
+cannot hold simultaneously.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item A probability $\sigma$ on $[0,1)^2$ satisfies
+$\sigma(B(z,r))\le\delta^{-\rho}r^t$ for all $z\in\R^2$ and
+$\delta\le r\le1$.
+\item A nonempty $\delta$-separated $D\subset(-1,1)$ satisfies
+$\#(D\cap I)\le L |I|^\kappa\#D$ for every interval $I$ of
+length $|I|\ge\delta$.
+\item For each $c\in D$ there is a Borel $G_c\subset[0,1)^2$ with
+$\sigma(G_c)\ge1/3$ such that $p_c(G_c)$ is covered by at most
+$\delta^{-t/2-\kappa/8}$ intervals of length $\delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A finite nonempty family of dyadic $\delta$-squares is a
+$(\delta,s,C)$-set if the fraction of its squares meeting any ball of
+radius $r\in[\delta,1]$ is at most $Cr^s$. A dyadic tube is indexed by a
+dyadic $\delta$-square in the parameter plane $(h,b)$ and is the union
+of the lines $y=hx+b$ with parameters in that square. For tubes the
+fraction is computed on their parameter squares.
+
+By Ren and Wang \cite[Definitions~1.3, 2.2, 2.3, 3.1 and Theorem~4.1]{rw},
+given $\eps>0$ there is $\xi=\xi(t,\kappa,\eps)>0$ such that the
+following holds for sufficiently small dyadic $\delta$. Take a $(\delta,t,\delta^{-\xi})$-set $\cP$ of squares in $[0,1)^2$.
+Assign to each square a $(\delta,\kappa,\delta^{-\xi})$-set of
+$M$ tubes meeting it, with slopes in $[-1,1)$. The family $\cT$ of all assigned tubes satisfies
+\begin{equation}\label{rw}
+ \#\cT\gtrsim M\delta^{-\beta+\eps},\qquad
+ \beta=\min\{t,(t+\kappa)/2,1\}=(t+\kappa)/2.
+\end{equation}
+The fraction counts the cells meeting the intersection of their union
+with the test ball, as required in \cite{rw}. Take
+$\eps=\kappa/8$ and $0<\rho<\xi/2$.
+
+Suppose the three conditions hold and put $d=\#D$. Let $H$ consist
+of the points in at least $d/6$ of the sets $G_c$. Then
+$d/3\le\sum_c\sigma(G_c)\le d\sigma(H)+(d/6)(1-\sigma(H))$, so
+$\sigma(H)\ge1/5$. Squares of mass
+below $\delta^3$ together have mass at most $\delta$. Group the
+remaining squares meeting $H$ by masses in $[w,2w)$ for dyadic $w$.
+There are $O(\log(1/\delta))$ classes, so some class $\cP$ has
+$w\#\cP\gtrsim 1/\log(1/\delta)$. Its squares meeting $B(z,r)$
+are contained in $B(z,3r)$. Their fraction is at most
+\[
+ \frac{\sigma(B(z,3r))}{w\#\cP}
+ \lesssim \log(1/\delta)\,\delta^{-\rho}r^t
+ \le \delta^{-\xi}r^t
+\]
+for small enough $\delta$, using total mass one if $3r>1$.
+
+For each $Q\in\cP$ choose $z_Q\in H\cap Q$ and
+$M=\lceil d/6\rceil$ slopes $c$ with $z_Q\in G_c$. Use the
+parameter square containing $(-c,p_c(z_Q))$. Its tube contains $z_Q$.
+Separation and the half-open convention make the slope intervals
+distinct. A ball of radius $r\ge\delta$ in parameter space can meet
+only squares whose chosen slopes lie in an interval of length at most
+$4r$ after reflection. As $M\ge d/6$, the fraction is $\le6L(4r)^\kappa\le\delta^{-\xi}r^\kappa$
+for fixed $L$ and small $\delta$.
+
+For each $c$ the intercepts lie in $p_c(G_c)$, and each interval in
+its cover meets at most three dyadic intervals of length $\delta$.
+Thus \eqref{rw} gives
+\[
+ d\,\delta^{-t/2-3\kappa/8}\lesssim\#\cT
+ \le 3d\,\delta^{-t/2-\kappa/8},
+\]
+a contradiction for small $\delta$.
+\end{proof}
+
+\section{Common restrictions and a choice of scale}\label{reduce}
+Fix $t,\alpha$ as in Theorem~\ref{sets}. Choose
+\begin{equation}\label{params}
+ \kappa=\tfrac14\min\{\alpha,t,2-t\},\qquad
+ 0<\eta<t/10,\qquad
+ \frac{40\eta}{\alpha}<\min\{\rho,\kappa/8\},\qquad b=\eta/2,
+\end{equation}
+where $\rho$ is from Lemma~\ref{inc}. Write $v=t/2+\eta$.
+
+We use the countable-cover definition of packing dimension
+\cite[Definition~2.2]{o},
+\[
+ \Pdim F=\inf_{F\subset\bigcup_j F_j}\ \sup_j\Bdim F_j
+\]
+with bounded pieces. Combining covers gives countable stability.
+No measurability of the directions will be needed. For bounded subsets of the line,
+$\Bdim F=\limsup_{m\to\infty}m^{-1}\log_2 N_m(F)$ for $F\ne\varnothing$.
+Closing a bounded piece preserves its upper box dimension, since at most
+the neighbouring cells are added at each scale. We may thus take compact
+pieces. Bi-Lipschitz changes preserve both dimensions, since they change
+covering radii by bounded factors.
+
+\begin{lemma}\label{common}
+If either asserted bound at $t/2+b$ fails, there are a probability
+$\nu$ on $[0,1)^2$, $u\in[0,1)$, $S\subset[0,1)$ with
+$\Pdim S>\alpha$ and $\inf_{a\in S}|u-a|>0$, and constants $F,C<\infty$
+such that
+\begin{align}
+ \nu(B(z,r))&\le F r^{t-\eta} &&(r>0),\label{frost}\\
+ \nu(A_a)&>0.99,\qquad N_m(p_a(A_a))\le C2^{vm}
+ &&(a\in S\cup\{u\},\ m\ge0) .\label{bins}
+\end{align}
+Here the $A_a$ are Borel subsets of the square.
+\end{lemma}
+
+\begin{proof}
+In the set case, take a compact subset of $K$ of dimension greater
+than $t-\eta$ by Davies \cite[Corollary~2]{d}, then a probability satisfying \eqref{frost} on it by Frostman's lemma
+\cite[Theorem~8.8]{m}. In each exceptional direction the whole
+compact set projects to packing dimension at most $t/2+b<v$.
+
+In the measure case every exceptional direction has a Borel witness
+of positive mass with projected packing dimension strictly below $v$,
+since $d_\mu(\theta)\le t/2+b<v$ even if the infimum is not attained. We first cover almost all of $\mu$ by
+countably many pieces on which the restriction satisfies a ball bound
+of exponent $s=t-\eta$. Indeed at level $j$ there are at most $2^{sj}$
+dyadic squares of mass greater than $2^{-sj}$. The limsup of their
+unions has Hausdorff dimension at most $s$, since for every $h>s$
+the sum of the $h$-powers of their diameters beyond level $J$ is
+$O_h(\sum_{j\ge J}2^{(s-h)j})$. This Borel limsup is null by the
+hypothesis on $d_*(\mu)$. On the piece avoiding all such squares
+from level $J$ onwards, the restricted mass of every level-$j$ square
+is at most $2^{-sj}$ for $j\ge J$. A ball of comparable radius meets
+boundedly many such squares. A larger constant covers the coarser scales.
+
+Intersect the pieces with a countable cover by bounded squares.
+Each witness has positive mass on some piece, so one piece works for
+directions of packing dimension greater than $\alpha$. Restrict the
+witnesses to that piece and normalize its measure.
+
+In both cases we can retain packing dimension greater than $\alpha$
+in one of finitely many rotated charts with directions represented by $(a,1)$,
+$0\le a<1$. This parametrization is bi-Lipschitz since the derivative
+of $\arctan a$ lies in $[1/2,1]$. The scalar orthogonal projection is
+$p_a/\sqrt{1+a^2}$. A fixed translation and dilation place the bounded
+piece inside $[0,1)^2$ without changing projected dimensions. Denote
+the resulting probability by $\omega$.
+
+For each retained $a$, cover the $p_a$-image of its witness by countably many
+compact sets of upper box dimension strictly below $v$. One preimage
+meets the witness in a Borel set $W_a$ of positive $\omega$-mass.
+Consequently $N_m(p_a(W_a))\le C_a2^{vm}$ for all $m\ge0$, with the
+finitely many initial levels absorbed into $C_a$. Compare the reduction
+in \cite[Lemma~4.5]{o} for a common source set.
+
+By regularity, for each $a$ there is a finite union $U$ of rational
+open rectangles with $\omega(U\mathbin{\triangle}W_a)<\omega(W_a)/200$.
+Indeed one can cover a compact inner approximation by finitely many
+such rectangles inside an open outer approximation. Then
+$\omega(U\setminus W_a)<0.01\omega(U)$. The choices of $U$ and of
+an integer upper bound $C$ for $C_a$ are countable. Fix both while
+retaining packing dimension greater than $\alpha$. Set
+$\nu=\omega|_U/\omega(U)$ and $A_a=U\cap W_a$. The ball constant grows by at most $1/\omega(U)$, giving
+\eqref{frost} and \eqref{bins} on the retained slopes. Pick one of
+them as $u$. The rest are covered by the countably many conditions
+$|a-u|\ge1/j$, $j\ge1$. One gives the desired $S$.
+\end{proof}
+
+\begin{lemma}\label{zoom}
+For the $S$ of Lemma~\ref{common} and arbitrarily large integers $n$, there exist a dyadic interval
+$I\subset[0,1)$ of length $\lambda=2^{-\ell}$ and a nonempty finite
+$D_0\subset S\cap I$ such that $N=n-\ell\ge\alpha n/2$. For any
+$a_0\in D_0$, the set
+\[
+ D=\{(a-a_0)/\lambda:a\in D_0\}\subset(-1,1)
+\]
+satisfies condition~2 of Lemma~\ref{inc} for $\delta=2^{-N}$ with
+a constant independent of $n$.
+\end{lemma}
+
+\begin{proof}
+Since $\Bdim S>\alpha$, for arbitrarily large $n$ there is a
+$2^{-n}$-separated $P\subset S$ with $\#P\ge2^{\alpha n}$. Indeed a
+maximal separated set covers $S$ by balls of radius $2^{-n}$, each
+meeting at most four level-$n$ intervals, and the strict excess absorbs
+this factor. Maximize $2^{\kappa\ell}\#(P\cap I)$ over dyadic intervals
+at levels $0\le\ell\le n$, and put $D_0=P\cap I$. Comparing with $[0,1)$ gives the lower bound below.
+Separation in the half-open interval gives the upper bound,
+\[
+ 2^N\ge\#D_0\ge 2^{\alpha n-\kappa\ell},
+\]
+so $N\ge(\alpha-\kappa)n\ge\alpha n/2$. Separation rescales to $\delta$. For
+$\delta\le r\le1$, choose $j\le N$ with $r\le2^{-j}<2r$. An interval
+of length $r$ pulls back to one meeting at most three descendants
+of $I$ at level $\ell+j$. Each contains at most
+$2^{-\kappa j}\#D_0$ points by maximality. This gives the required
+fraction bound, which is trivial for $r>1$.
+\end{proof}
+
+\section{Mass in a rescaled strip}\label{strip}
+Assume the conclusion of Lemma~\ref{common} and use the choices
+in Lemma~\ref{zoom}. All implicit constants may now depend on
+$F,C$ and the fixed separation from $u$, but are uniform in $n$
+and $a_0$. Put $X=p_u$, $Y=p_{a_0}$ and
+$B=A_u\cap A_{a_0}$, so $\nu(B)>0.98$.
+
+For level-$m$ intervals $I_1,I_2$ with $0\le m\le n$, we have
+\begin{equation}\label{pair}
+ \nu\{X\in I_1,\ Y\in I_2\}\lesssim 2^{-tm+\eta n}.
+\end{equation}
+In fact $x=(X-Y)/(u-a_0)$ and $y=Y-a_0x$, so the preimage has
+diameter $O(2^{-m})$ and \eqref{frost} applies. Summing over the
+at most $C2^{vm}$ possible bins of the other coordinate on $B$ gives
+\begin{equation}\label{single}
+ \nu(B\cap\{Z\in I_1\})\lesssim 2^{-tm/2+2\eta n}
+ \qquad (Z=X\text{ or }Y).
+\end{equation}
+
+For a level-$\ell$ interval $J=[q,q+\lambda)$ define the map
+\[
+ T_J(x,y)=\left(x,\frac{Y(x,y)-q}{\lambda}\right).
+\]
+It sends $[0,1)^2\cap\{Y\in J\}$ into $[0,1)^2$. We discard a small
+amount of mass once for all the radii in the new coordinates.
+
+\begin{lemma}\label{stripmass}
+For all sufficiently large chosen $n$ there is a Borel set $R\subset B$
+of mass greater than $0.97$ with the following property. Write
+$R_J=R\cap\{Y\in J\}$ and $w_J=\nu(R_J)$. For every $J$ with $w_J>0$,
+the probability
+$\sigma_J=(T_J)_\#(\nu|_{R_J}/w_J)$ satisfies
+\begin{equation}\label{ball}
+ \sigma_J(B(z,r))\le\delta^{-\rho}r^t
+ \qquad(\delta\le r\le1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $0\le k\le N$, discard from $B$ the points whose level-$k$
+$X$-interval contains more than $2^{t\ell/2+6\eta n}$ descendants
+at level $k+\ell$ meeting $X(A_u)$. By \eqref{bins} the number of
+discarded parent intervals at this level is at most
+\[
+ C2^{v(k+\ell)-t\ell/2-6\eta n}\le C2^{tk/2-5\eta n}.
+\]
+Using \eqref{single} at level $k$ and summing over $k$ bounds the
+mass lost by $O((n+1)2^{-3\eta n})$. Next split the remainder by
+$Y\in J$ and discard strips of remaining mass below
+$2^{-t\ell/2-3\eta n}$. There are at most $C2^{v\ell}$ occupied
+strips by \eqref{bins}, so this costs $O(2^{-2\eta n})$. The remaining
+set $R$ has the stated mass.
+
+Consider a ball of radius $2^{-k}$ in the new square. In its preimage,
+$Y$ varies by at most $2\lambda 2^{-k}$ and $X=Y+(u-a_0)x$ varies
+by at most $4\cdot2^{-k}$. Thus $Y$ uses boundedly many intervals
+at level $k+\ell$, while $X$ uses boundedly many at level $k$.
+Each such $X$-interval meeting $X(R_J)$ has at most
+$2^{t\ell/2+6\eta n}$ relevant descendants. Applying \eqref{pair} to
+each fine pair and dividing by $w_J$ gives
+\begin{equation}\label{cancel}
+ \sigma_J(B(z,2^{-k}))
+ \lesssim
+ \underbrace{2^{t\ell/2+6\eta n}}_{\text{descendants}}\,
+ \underbrace{2^{-t(k+\ell)+\eta n}}_{\text{mass per pair}}\,
+ \underbrace{2^{t\ell/2+3\eta n}}_{\text{normalization}}
+ =2^{-tk+10\eta n}.
+\end{equation}
+The factors involving $\ell$ cancel. Round $r$ up to a dyadic radius
+at most $2r$. Since $N\ge\alpha n/2$, \eqref{params} gives
+$10\eta n\le20\eta N/\alpha<\rho N/2$, so the spare factor $2^{\rho N/2}$ absorbs all
+fixed constants in \eqref{ball} for large $n$.
+\end{proof}
+
+\section{Finding one strip for many directions}
+
+\begin{proof}[Proof of Theorems~\ref{sets} and~\ref{measures}]
+Suppose one of the bounds at $t/2+b$ fails. Apply
+Lemmas~\ref{common}--\ref{stripmass} and consider only strips with
+$w_J>0$. For $a\in D_0$ and $Y\in J$ we have
+$p_a=Y+(a-a_0)x\in J^*=[q-\lambda,q+2\lambda]$ on the unit square.
+For a fixed $a$, call a strip expensive if
+\[
+ N_n\big(p_a(A_a)\cap J^*\big)>2^{tN/2+6\eta n}.
+\]
+Each level-$n$ interval meets at most five of the enlarged intervals
+$J^*$ since $2^{-n}\le\lambda$. By \eqref{bins} there are at most
+$5C2^{vn-tN/2-6\eta n}=5C2^{t\ell/2-5\eta n}$ expensive strips.
+Their combined weight is $O(2^{-3\eta n})$ by \eqref{single} with
+$Z=Y$ and $m=\ell$.
+
+For the same $a$, if $\nu(R_J\cap A_a)<w_J/3$ then
+$\nu(R_J\setminus A_a)>2w_J/3$. Such strips have combined weight
+at most $\tfrac32\nu(A_a^c)<0.015$. Call $(J,a)$ good if
+neither loss occurs. Since $\sum_J w_J>0.97$, for some fixed $C'$
+and all sufficiently large $n$,
+\[
+ \sum_J w_J\,\#\{a\in D_0:(J,a)\text{ is good}\}
+ \ \ge\ \#D_0\big(\nu(R)-0.015-C'2^{-3\eta n}\big)
+ \ >\ \tfrac12\#D_0\sum_J w_J .
+\]
+Fix a strip with at least half the slopes good. Their rescaled slopes
+$c=(a-a_0)/\lambda$ still obey condition~2 of Lemma~\ref{inc}, with
+at most twice the original constant. On this strip
+\[
+ p_c(T_J(x,y))=\frac{Y-q}{\lambda}+cx=\frac{p_a(x,y)-q}{\lambda}.
+\]
+Since $T_J$ is invertible affine, $T_J(R_J\cap A_a)$ is Borel. It has
+$\sigma_J$-mass at least $1/3$. Its $p_c$-projection needs at most
+$2^{tN/2+6\eta n}\le\delta^{-t/2-\kappa/8}$ intervals of length
+$2^{-n}/\lambda=\delta$, since $6\eta n/N\le12\eta/\alpha<\kappa/8$.
+Together with \eqref{ball} this contradicts Lemma~\ref{inc} as $N\to\infty$.
+For the endpoint, use inclusion and let $\alpha\downarrow0$.
+\end{proof}
+
+\section{Graphs and translates}
+
+\begin{corollary}\label{graph}
+Let $f:[0,1]\to\R$ be bounded and Lebesgue measurable. The slopes
+$a\in\R$ for which $\Pdim\{f(x)+ax:x\in E\}\le1/2$ on some measurable
+$E\subset[0,1]$ of positive length form a set of packing dimension zero.
+The set $E$ may depend on $a$.
+\end{corollary}
+
+\begin{proof}
+Let $\mu$ be the image of Lebesgue measure under $x\mapsto(x,f(x))$.
+Projection to the first coordinate gives $\mu(B(z,r))\le2r$, so summing
+over covers gives $d_*(\mu)\ge1$. For $v>1/2$ cover the output set by
+countably many compact sets of upper box dimension below $v$. Their
+$p_a$-preimages cover the graph over $E$, so one has positive mass.
+Thus $d_\mu(\theta)\le v$ for the direction of $(a,1)$. Let $v\downarrow1/2$
+and apply Theorem~\ref{measures} with $t=1$ on each bounded slope interval,
+where the parametrization is bi-Lipschitz.
+\end{proof}
+
+\begin{corollary}\label{translate}
+Let $B,T\subset\R$ be compact with at least two points in $T$.
+Suppose $B$ contains a translate of $xT$ for every $x\in[0,1]$.
+If $\Pdim B=1/2$, then $\Pdim T=0$.
+\end{corollary}
+
+\begin{proof}
+The set $K=\{(x,y):0\le x\le1,\ y+xT\subseteq B\}$ is closed as
+an intersection of closed sets. Fixing $a\in T$ gives $y\in B-a[0,1]$,
+so $K$ is compact. Its first coordinate covers $[0,1]$, giving
+$\Hdim K\ge1$. For every $a\in T$ we have $p_a(K)\subseteq B$.
+Theorem~\ref{sets} with $t=1$ gives the claim in the bounded slope chart.
+\end{proof}
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{bu} R.~E.~G. Bushling.
+\href{https://arxiv.org/pdf/2211.02190v3\#page=3}{Exceptional projections of sets exhibiting almost dimension conservation}.
+arXiv:2211.02190v3 (2024), Theorem~1.5.
+\bibitem{d} R.~O. Davies. Subsets of finite measure in analytic sets.
+\emph{Indag. Math.} \textbf{14} (1952), 488--489.
+\bibitem{f} K.~J. Falconer.
+\href{https://arxiv.org/pdf/2602.22002v1\#page=11}{Seventy years of fractal projections}.
+arXiv:2602.22002v1 (2026), \S3.2.
+\bibitem{m} P. Mattila.
+\href{https://doi.org/10.1017/CBO9780511623813}{\emph{Geometry of Sets and Measures in Euclidean Spaces: Fractals and Rectifiability}}.
+Cambridge University Press, 1995. Theorem~8.8.
+\bibitem{o} T. Orponen.
+\href{https://doi.org/10.1007/s10231-014-0401-y}{On the packing dimension and category of exceptional sets of orthogonal projections}.
+\emph{Ann. Mat. Pura Appl.} \textbf{194} (2015), 843--880.
+Numbering follows \href{https://arxiv.org/pdf/1204.2121v3\#page=41}{arXiv:1204.2121v3}, especially Question~7.1.
+\bibitem{rw} K. Ren and H. Wang.
+\href{https://arxiv.org/pdf/2308.08819v3\#page=9}{Furstenberg sets estimate in the plane}.
+arXiv:2308.08819v3 (2025).
+\bibitem{wu} M. Wu.
+\href{https://arxiv.org/pdf/2503.21923v2\#page=4}{Projection theorems with countably many exceptions and applications to the exact overlaps conjecture}.
+arXiv:2503.21923v2 (2025), Theorem~1.6 and (2.2).
+\end{thebibliography}
+
+\noindent{\footnotesize\textbf{Provenance.}
+This paper was developed and written with OpenAI Codex under Mack
+Grenfell's direction. It has had no human mathematical review or peer
+review. No formal verification or priority is claimed.\par}
+\end{document}
+
