@@ -1,0 +1,55 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking supplement/Grid.lean
+'Exceptional.popular_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.select_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.spread_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.spread_tubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.catalogue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.assign_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Incidence.lean
+'Exceptional.configuration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.cover_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.growth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.finite_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Strips.lean
+'Exceptional.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.weighted_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.strip_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.select_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.no_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.no_dyadic_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Transverse.lean
+'Exceptional.pair_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.single_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.strips_of_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Retention.lean
+Checking extension/Density.lean
+'Exceptional.heavy_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.heavy_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Rescale.lean
+'Exceptional.rescaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Prune.lean
+'Exceptional.retained_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Magnify.lean
+'Exceptional.magnify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Packing.lean
+'Exceptional.uniform_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Restriction.lean
+'Exceptional.local_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Charts.lean
+'Exceptional.tiled_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Projection.lean
+'Exceptional.projection_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.uniform_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.measure_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.set_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Angles.lean
+'Exceptional.orthogonal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.measure_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.set_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Dimension.lean
+'Exceptional.packingDim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.theoremMeasures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exceptional.theoremSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Consequences.lean
+'Exceptional.translates' depends on axioms: [propext, Classical.choice, Quot.sound]

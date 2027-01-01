@@ -18,7 +18,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean verifies the finite incidence argument conditional on Ren and Wang’s theorem, the projection geometry, common strip selection and the final finite contradiction. Common restrictions, choice of scales, the rescaled ball estimate and dimension arguments remain outside Lean. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean verifies the finite incidence argument conditional on Ren and Wang’s theorem, the projection geometry, common strip selection and the final finite contradiction. The extension below adds the restrictions, rescaling and dimension arguments. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+Lean proves Theorems 1 and 2 conditional on the Ren–Wang incidence input and, for analytic sets, the analytic Frostman principle. This includes the uniform margin, direction-dependent positive-mass witnesses and zero packing dimension at the half-dimensional endpoint. The external theorems and their translation into these hypotheses remain outside Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 
