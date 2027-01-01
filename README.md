@@ -12,12 +12,18 @@ Corrects the comparison with Wu to a lower bound, citing Theorem 1.13. Adds an e
 
 ## Scope and verification
 
-The paper addresses the limiting part of [Orponen’s Question 7.1](https://arxiv.org/pdf/1204.2121v3#page=41). It gives no sharp rate, countability conclusion or classification of all directions with a strict drop. The proof uses the cited incidence theorem of Ren and Wang as an external input. The argument has been checked by separate AI reviewers and has no Lean formalization.
+The paper addresses the limiting part of [Orponen’s Question 7.1](https://arxiv.org/pdf/1204.2121v3#page=41). It gives no sharp rate, countability conclusion or classification of all directions with a strict drop. The proof uses the cited incidence theorem of Ren and Wang as an external input. The argument has been checked by separate AI reviewers.
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
+
+## Additional Lean checks
+
+Lean verifies the finite incidence argument conditional on Ren and Wang’s theorem, the projection geometry, common strip selection and the final finite contradiction. Common restrictions, choice of scales, the rescaled ball estimate and dimension arguments remain outside Lean. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
 
 ## Provenance
 
 OpenAI Codex developed the arguments and wrote the paper under Mack Grenfell’s direction. The manuscript has received AI checks. No human mathematical verification or peer review is claimed. Corrections and references to prior work are welcome in [Issues](https://github.com/macklpgr/exceptional-directions/issues).
 
 The [paper](paper/LICENSE) is licensed under CC BY 4.0.
+
+The [Lean code](lean/LICENSE) is available under MIT.
